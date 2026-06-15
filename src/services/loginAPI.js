@@ -2,7 +2,7 @@ import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
 
  export const loginAPI = createApi({
     reducerPath: 'loginAPI',
-    baseQuery:fetchBaseQuery ({baseUrl: 'https://dummyjson.com'}),
+    baseQuery:fetchBaseQuery ({baseUrl: 'https://fakestoreapi.com'}),
     endpoints:(builder) => ({
         login: builder.mutation({
             query: (credentials) => ({
@@ -12,7 +12,7 @@ import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
             })
         })
     })
-}); 
+});
 
 
 export const {useLoginMutation} = loginAPI;

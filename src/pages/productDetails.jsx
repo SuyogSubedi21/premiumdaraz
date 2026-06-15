@@ -1,13 +1,28 @@
 import { useGetSingleProductQuery } from "../services/productApi";
 import { useParams } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../features/cartSlice";
 import "./productDetails.css";
 
 function ProductDetails() {
   const { id } = useParams();
+  const dispatch = useDispatch();
   const { data, error, isLoading } = useGetSingleProductQuery(id);
 
   if (isLoading) return <h1>Loading...</h1>;
   if (error) return <h1>Error: {error.message}</h1>;
+
+  const handleAddToCart = () => {
+    dispatch(
+      addToCart({
+        id: data.id,
+        title: data.title,
+        price: data.price,
+        image: data.thumbnail,
+      })
+    );
+    alert("Added to cart!");
+  };
 
   return (
     <div className="details-page">
@@ -35,7 +50,9 @@ function ProductDetails() {
             </span>
           </div>
 
-          <button className="add-to-cart">Add to Cart</button>
+          <button className="add-to-cart" onClick={handleAddToCart}>
+            Add to Cart
+          </button>
         </div>
       </div>
     </div>

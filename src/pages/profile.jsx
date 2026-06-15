@@ -1,10 +1,10 @@
 function Profile() {
   const stored = JSON.parse(localStorage.getItem("user") || "{}");
   const user = {
-    name: `${stored.firstName || ""} ${stored.lastName || ""}`.trim(),
+    name: stored.name,
     username: stored.username,
     email: stored.email,
-    image: stored.image,
+    image: `https://dummyjson.com/icon/${stored.username}/128`,
   };
 
   return (

@@ -1,4 +1,4 @@
-import AppRoutes from './routes/AppRoutes.jsx';
+import AppRoutes from './routes/appRoutes.jsx';
 import Navbar from './components/NavBar.jsx';
 function App() {
   return (
